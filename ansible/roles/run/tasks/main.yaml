@@ -1,0 +1,9 @@
+- name: Start application services and ingress
+  shell: bash start.sh
+  args:
+    chdir: "{{ (playbook_dir + '/../k8s-yamls') | realpath }}"
+  register: app_start
+
+- name: Show application start output
+  debug:
+    var: app_start.stdout_lines
